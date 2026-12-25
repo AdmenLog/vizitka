@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Олан Логан | Визитка</title>
+    <style>
+        /* === ПЕРЕМЕННЫЕ ДЛЯ ТЕМ === */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --card-bg: rgba(20, 20, 35, 0.95);
+            --text-primary: #ffffff;
+            --text-secondary: #8b9dc3;
+            --text-description: #b8c5d6;
+            --card-border: rgba(138, 43, 226, 0.3);
+            --card-shadow: 0 0 40px rgba(138, 43, 226, 0.3), 0 0 80px rgba(138, 43, 226, 0.15);
+            --snow-color: rgba(255, 255, 255, 0.8);
+            --btn-copy-bg: rgba(255, 255, 255, 0.05);
+            --btn-copy-border: rgba(255, 255, 255, 0.1);
+            --control-btn-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: linear-gradient(135deg, #e0eafc, #cfdef3);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --text-description: #2d3748;
+            --card-border: rgba(138, 43, 226, 0.2);
+            --card-shadow: 0 0 40px rgba(138, 43, 226, 0.1), 0 0 80px rgba(138, 43, 226, 0.05);
+            --snow-color: rgba(100, 149, 237, 0.7); /* Голубоватый снег для светлого фона */
+            --btn-copy-bg: rgba(0, 0, 0, 0.03);
+            --btn-copy-border: rgba(0, 0, 0, 0.1);
+            --control-btn-bg: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-primary);
+            transition: background 0.5s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* === СНЕГОПАД === */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            background: var(--snow-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(30px) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* === КАРТОЧКА === */
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.6s ease-out;
+            position: relative;
+            z-index: 1;
+            transition: background 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === КНОПКИ УПРАВЛЕНИЯ (ТЕМА / ЯЗЫК) === */
+        .controls {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .control-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--control-btn-bg);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: var(--card-border);
+        }
+
+        /* === АВАТАР И ТЕКСТ === */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, #a8b5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .status {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--text-description);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+
+        /* === КНОПКИ ССЫЛОК === */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-telegram { background: linear-gradient(135deg, #0088cc, #0066aa); }
+        .btn-telegram:hover { background: linear-gradient(135deg, #0099dd, #0077bb); }
+
+        .btn-vk { background: linear-gradient(135deg, #4a76a8, #3b5f8a); }
+        .btn-vk:hover { background: linear-gradient(135deg, #5a86b8, #4b6f9a); }
+
+        .btn-portfolio { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+        .btn-portfolio:hover { background: linear-gradient(135deg, #9e3df2, #5a10f0); }
+
+        /* === КНОПКА КОПИРОВАНИЯ === */
+        .copy-btn {
+            width: 100%;
+            padding: 14px 24px;
+            border-radius: 12px;
+            background: var(--btn-copy-bg);
+            border: 1px solid var(--btn-copy-border);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .copy-btn:hover {
+            background: var(--card-border);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        /* === УВЕДОМЛЕНИЕ === */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(17, 153, 142, 0.4);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 480px) {
+            .card { padding: 30px 20px; }
+            .avatar { width: 100px; height: 100px; font-size: 40px; }
+            .name { font-size: 24px; }
+            .btn { padding: 12px 20px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Контейнер для снежинок (заполняется через JS) -->
+    <div id="snow-container"></div>
+
+    <div class="card">
+        <!-- Кнопки управления -->
+        <div class="controls">
+            <button class="control-btn" id="theme-toggle" title="Сменить тему">🌙</button>
+            <button class="control-btn" id="lang-toggle" title="Switch Language">EN</button>
+        </div>
+
+        <div class="avatar">ОЛ</div>
+        
+        <h1 class="name" data-i18n="name">Олан Логан</h1>
+        <p class="status" data-i18n="status">Дота 2</p>
+        <p class="description" data-i18n="description">
+            Создаю современные веб-сайты. Работаю с клиентами по всему миру. Открыт для интересных проектов и сотрудничества.
+        </p>
+        
+        <div class="buttons">
+            <!-- ЗАМЕНИТЕ ССЫЛКИ НИЖЕ НА СВОИ -->
+            <a href="https://t.me/your_username" class="btn btn-telegram" target="_blank" data-i18n="btn_telegram">
+                Telegram
+            </a>
+            <a href="https://vk.com/your_username" class="btn btn-vk" target="_blank" data-i18n="btn_vk">
+                ВКонтакте
+            </a>
+            <a href="https://your-portfolio.com" class="btn btn-portfolio" target="_blank" data-i18n="btn_portfolio">
+                Портфолио / Заказать
+            </a>
+        </div>
+        
+        <button class="copy-btn" onclick="copyContact()" data-i18n="copy_btn">
+            Скопировать контакт
+        </button>
+    </div>
+
+    <div class="notification" id="notification" data-i18n="notification">
+        Скопировано!
+    </div>
+
+    <script>
+        // === 1. ПЕРЕВОДЫ ===
+        const translations = {
+            ru: {
+                name: "Олан Логан",
+                status: "Дота 2",
+                description: "Создаю современные веб-сайты. Работаю с клиентами по всему миру. Открыт для интересных проектов и сотрудничества.",
+                btn_telegram: "Telegram",
+                btn_vk: "ВКонтакте",
+                btn_portfolio: "Портфолио / Заказать",
+                copy_btn: "Скопировать контакт",
+                notification: "Скопировано!"
+            },
+            en: {
+                name: "Olan Logan",
+                status: "Dota 2",
+                description: "I create modern websites. I work with clients worldwide. Open to interesting projects and collaboration.",
+                btn_telegram: "Telegram",
+                btn_vk: "VKontakte",
+                btn_portfolio: "Portfolio / Order",
+                copy_btn: "Copy Contact",
+                notification: "Copied!"
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'ru';
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+            document.getElementById('lang-toggle').textContent = currentLang === 'ru' ? 'EN' : 'RU';
+            localStorage.setItem('lang', currentLang);
+        }
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            updateLanguage();
+        });
+
+        // === 2. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ===
+        const themeToggle = document.getElementById('theme-toggle');
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            localStorage.setItem('theme', currentTheme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+        });
+
+        // === 3. КОПИРОВАНИЕ КОНТАКТА ===
+        function copyContact() {
+            // ЗАМЕНИТЕ НА СВОЙ НИК В TELEGRAM
+            const contactToCopy = '@your_username'; 
+            
+            navigator.clipboard.writeText(contactToCopy).then(() => {
+                showNotification();
+            }).catch(() => {
+                // Резервный метод для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = contactToCopy;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification();
+            });
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2500);
+        }
+
+        // === 4. СНЕГОПАД ===
+        function createSnowfall() {
+            const container = document.getElementById('snow-container');
+            const snowflakeCount = 40; // Количество снежинок
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Случайные параметры для каждой снежинки
+                const size = Math.random() * 4 + 2 + 'px'; // от 2 до 6px
+                const left = Math.random() * 100 + 'vw';
+                const duration = Math.random() * 10 + 5 + 's'; // от 5 до 15 секунд
+                const delay = Math.random() * 5 + 's';
+                const opacity = Math.random() * 0.5 + 0.3;
+
+                snowflake.style.width = size;
+                snowflake.style.height = size;
+                snowflake.style.left = left;
+                snowflake.style.animationDuration = duration;
+                snowflake.style.animationDelay = delay;
+                snowflake.style.opacity = opacity;
+
+                container.appendChild(snowflake);
+            }
+        }
+
+        // Инициализация при загрузке
+        applyTheme();
+        updateLanguage();
+        createSnowfall();
+    </script>
+</body>
+</html>
